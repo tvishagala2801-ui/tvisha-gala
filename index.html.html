@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ever Evolving — Lax Kenia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f0e6cc;
+    --parchment: #e4d5b3;
+    --ochre: #b5823a;
+    --ochre-light: #d4a05c;
+    --deep-brown: #2e1f0a;
+    --mid-brown: #5a3e1b;
+    --sage: #6b7c5e;
+    --dark-sage: #3d4a34;
+    --lotus: #c4705a;
+    --cream: #faf6ed;
+    --ink: #1a1008;
+    --shadow: rgba(46,31,10,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--deep-brown);
+    min-height: 100vh;
+    font-weight: 300;
+  }
+
+  /* ─── DECORATIVE GRAIN OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--deep-brown);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 60%, rgba(181,130,58,0.2) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 40%, rgba(107,124,94,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(196,112,90,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .header-eyebrow {
+    font-size: 0.65rem;
+    color: var(--ochre-light);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    opacity: 0.85;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 300;
+    color: var(--sand);
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--ochre-light);
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.2rem auto 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-divider span {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--ochre), transparent);
+  }
+
+  .header-divider .ornament {
+    color: var(--ochre);
+    font-size: 1rem;
+    width: auto;
+    height: auto;
+    background: none;
+  }
+
+  header p.subtitle {
+    font-size: 0.78rem;
+    color: var(--parchment);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 200;
+    opacity: 0.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── INTRO STRIP ─── */
+  .intro-strip {
+    background: var(--parchment);
+    border-top: 1px solid rgba(181,130,58,0.25);
+    border-bottom: 1px solid rgba(181,130,58,0.25);
+    padding: 1.4rem 2rem;
+    text-align: center;
+  }
+
+  .intro-strip p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.18rem);
+    font-style: italic;
+    color: var(--mid-brown);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* ─── CONVERSATION AREA ─── */
+  .conversation-wrap {
+    background: white;
+    border: 1px solid var(--parchment);
+    border-radius: 2px;
+    box-shadow: 0 2px 24px var(--shadow), 0 1px 0 var(--parchment);
+    overflow: hidden;
+  }
+
+  .conversation-header {
+    background: var(--sand);
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid var(--parchment);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .conversation-header .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--ochre);
+    opacity: 0.6;
+  }
+
+  .conversation-header span {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid-brown);
+    font-weight: 400;
+  }
+
+  #chat-display {
+    min-height: 120px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    scroll-behavior: smooth;
+  }
+
+  #chat-display:empty::before {
+    content: "Choose a question below to begin a conversation with Lax.";
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ochre-light);
+    opacity: 0.6;
+    font-size: 1.05rem;
+    align-self: center;
+    margin-top: 4rem;
+    text-align: center;
+  }
+
+  /* ─── MESSAGE BUBBLES ─── */
+  .message {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .avatar.lax-avatar {
+    background: var(--deep-brown);
+    color: var(--ochre-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .avatar.user-avatar {
+    background: var(--sage);
+    color: white;
+    font-size: 0.85rem;
+  }
+
+  .bubble {
+    max-width: 78%;
+    padding: 1rem 1.3rem;
+    border-radius: 2px;
+    line-height: 1.75;
+    font-size: 0.92rem;
+  }
+
+  .message.lax .bubble {
+    background: var(--cream);
+    border: 1px solid var(--parchment);
+    border-left: 3px solid var(--ochre);
+    color: var(--deep-brown);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+  }
+
+  .message.lax .bubble em {
+    color: var(--ochre);
+    font-style: italic;
+  }
+
+  .message.user .bubble {
+    background: var(--dark-sage);
+    color: var(--sand);
+    font-size: 0.88rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── PROMPT BUTTONS ─── */
+  .prompts-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .prompts-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--mid-brown);
+    opacity: 0.6;
+    font-weight: 400;
+    padding-left: 2px;
+  }
+
+  .prompts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 0.7rem;
+  }
+
+  .prompt-btn {
+    background: white;
+    border: 1px solid var(--parchment);
+    border-left: 3px solid var(--parchment);
+    border-radius: 3px;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    width: 100%;
+    display: block;
+    font-family: 'Jost', sans-serif;
+    -webkit-tap-highlight-color: rgba(181,130,58,0.15);
+  }
+
+  .prompt-btn:hover,
+  .prompt-btn:focus,
+  .prompt-btn:active {
+    border-left-color: var(--ochre);
+    border-color: var(--ochre-light);
+    background: var(--cream);
+    box-shadow: 0 3px 12px var(--shadow);
+    outline: none;
+  }
+
+  .prompt-btn.used {
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  .prompt-btn .prompt-num {
+    font-size: 0.62rem;
+    color: var(--ochre-light);
+    letter-spacing: 0.25em;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .prompt-btn .prompt-text {
+    font-size: 0.9rem;
+    color: var(--deep-brown);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* ─── RESET BUTTON ─── */
+  .reset-wrap {
+    text-align: center;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--parchment);
+    color: var(--mid-brown);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 300;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--ochre);
+    color: var(--ochre);
+  }
+
+  /* ─── ABOUT STRIP ─── */
+  .about-strip {
+    background: var(--deep-brown);
+    color: var(--sand);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(181,130,58,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .about-strip h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--sand);
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-strip p {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--parchment);
+    max-width: 580px;
+    margin: 0 auto;
+    opacity: 0.75;
+    font-weight: 200;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.65rem;
+    color: var(--parchment);
+    letter-spacing: 0.25em;
+    opacity: 0.4;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  #chat-display::-webkit-scrollbar { width: 4px; }
+  #chat-display::-webkit-scrollbar-track { background: var(--cream); }
+  #chat-display::-webkit-scrollbar-thumb { background: var(--parchment); border-radius: 2px; }
+
+  @media (max-width: 640px) {
+    .prompts-grid { grid-template-columns: 1fr; gap: 0.55rem; }
+    .prompt-btn { padding: 1.1rem 1rem; min-height: 60px; }
+    .prompt-btn .prompt-text { font-size: 0.95rem; }
+    .bubble { max-width: 92%; }
+    .message.lax .bubble { font-size: 1rem; }
+    header { padding: 1.8rem 1rem 1.6rem; }
+    .main-container { padding: 1rem 0.85rem 3rem; gap: 1.2rem; }
+    #chat-display { padding: 1rem 0.85rem; min-height: 80px; max-height: 260px; }
+    .intro-strip { padding: 0.8rem 1rem; }
+    .intro-strip p { font-size: 0.9rem; }
+    .prompts-label { font-size: 0.7rem; }
+    .reset-btn { padding: 0.8rem 2rem; font-size: 0.75rem; }
+    .about-strip { padding: 2rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">A conversation with</div>
+  <h1>Lax <em>Kenia</em></h1>
+  <div class="header-divider">
+    <span></span>
+    <div class="ornament">☸</div>
+    <span></span>
+  </div>
+  <p class="subtitle">Ever Evolving &nbsp;·&nbsp; Living in Presence with Peace &amp; Purpose</p>
+</header>
+
+<div class="intro-strip">
+  <p>"I continue my progressive journey on the path towards Nirvana or Moksha… growing and evolving with every experience, every breath."</p>
+</div>
+
+<div class="main-container">
+
+  <!-- CHAT WINDOW -->
+  <div class="conversation-wrap">
+    <div class="conversation-header">
+      <div class="dot"></div>
+      <span>Conversation</span>
+    </div>
+    <div id="chat-display"></div>
+  </div>
+
+  <!-- PROMPTS -->
+  <div class="prompts-section">
+    <div class="prompts-label">Ask Lax about…</div>
+    <div class="prompts-grid" id="prompts-grid"></div>
+  </div>
+
+  <!-- RESET -->
+  <div class="reset-wrap">
+    <button class="reset-btn" onclick="resetChat()">↺ &nbsp; Start fresh</button>
+  </div>
+
+</div>
+
+<div class="about-strip">
+  <h2>About this conversation</h2>
+  <p>Lax Kenia — born 1947 in Sadau, Kutch — is an engineer, entrepreneur, Vipassana practitioner and community servant. His memoir <em>Ever Evolving</em> traces 78 years of quiet courage, spiritual inquiry and selfless giving. Every response here is drawn directly from his words and life.</p>
+</div>
+
+<footer>
+  <p>Based on <em>Ever Evolving</em> by Lax Kenia &nbsp;·&nbsp; All wisdom belongs to him</p>
+</footer>
+
+<script>
+/* ─── PROMPTS & RESPONSES ─── */
+const prompts = [
+  {
+    short: "How do you cope with grief and sudden loss?",
+    question: "Lax, how did you cope when you lost someone you deeply loved?",
+    answer: `In December 2017, I lost my wife Premila in a tragic fire. Forty-nine years together — and in the first thirty seconds I had to absorb a truth that felt impossible.
+
+Vipassana had given me a single tool: <em>return to the present moment.</em> I reminded myself — "It is now the past. She will not return. I must continue to live in the present." Not because the pain was small. Because the past, however beloved, cannot be re-entered.
+
+Two months later, my father followed her. Grief layered on grief. What carried me was not strength of character — it was years of daily practice. You cannot borrow equanimity at the moment of crisis. You build it quietly, long before you need it.
+
+If you are in grief: do not fight the weight of it. Sit with it. Observe it as a sensation that arises and, like everything, will pass. <em>Anicca</em> — impermanence — is not a comfort that erases pain. It is the truth that makes pain bearable.`
+  },
+  {
+    short: "I feel lost and directionless in life.",
+    question: "I feel completely lost and don't know what direction to take.",
+    answer: `When I returned from America in 1981, I found myself without a plan. My father said to me plainly, "All I know is trading — you must find your own path." I was frustrated, directionless, even considering going back to the USA to escape the uncertainty.
+
+What I did instead: I visited my dear friend Dr. Kalyanji Kenia and simply talked. He listened without solutions. Then one day I said, "Before I leave, I want to learn meditation." That one sentence changed the course of my entire life.
+
+I say this not to suggest that meditation is the answer for everyone — but to say: <em>in the absence of direction, do not rush to fill the void.</em> Sit in the discomfort. The next step rarely comes from frantic searching. It comes from stillness, from honest conversations with people who know you.
+
+Directionlessness is not failure. It is often the space just before something true takes root.`
+  },
+  {
+    short: "How do I stay rooted in values under pressure?",
+    question: "The world around me seems to reward shortcuts and dishonesty. How do you stay rooted in values?",
+    answer: `At our packaging tape factory, I refused to supply short rolls — 65 metres meant 65 metres, always — even when many competitors quietly gave less. It cost us competitively in the short term. But our customers knew what they were getting.
+
+My father, Kunverji Bapa, once said: <em>"We may not be the wealthiest, but our reputation is number one."</em> He distributed Wipro shares equally among five brothers without being asked. That was a man who believed wealth was not a personal possession.
+
+The world does reward shortcuts — briefly. What it cannot reward is the ease you feel when your actions match your beliefs. That peace, that untroubled sleep, has no price.
+
+When pressure comes, I ask myself: What karma am I creating right now? Not for others to judge — karma is a tool to be used only on oneself. The question is simply: what am I planting, and what will I harvest?`
+  },
+  {
+    short: "What is Vipassana and how did it change you?",
+    question: "What is Vipassana, and how did it actually change the way you live?",
+    answer: `Vipassana is deceptively simple: you sit, you observe the breath, then you observe bodily sensations — pain, warmth, tingling, pressure — without reacting to them with craving or aversion. That is all.
+
+When Arya Maun ended after my first 10-day course in 1984, my first words were: <em>"If Dhamma is so simple, why were we struggling so much in confusion?"</em> It felt as though scattered pieces of the mind were finally falling into place.
+
+The practical change was this: when something difficult happened, instead of reacting immediately, I could pause and observe. The sensation of anger or fear — I could watch it arise and pass. Not suppress it. Watch it.
+
+At my 30-day course, I woke one morning at 4am and remained aware through every movement — the blanket shifting, feet touching the floor, the light switch. <em>Anicca</em> present in each moment. That is not philosophy. That is lived experience.
+
+Vipassana is not a religion. It requires no belief. It asks only that you observe what is actually happening inside you, with honesty.`
+  },
+  {
+    short: "I struggle with family expectations and my own path.",
+    question: "My family has certain expectations for me but I want to choose my own path. How do you think about this tension?",
+    answer: `I grew up in a joint family where everything — the oil trading profit, the Wipro shares, the grain from the fields — belonged to everyone. My father did not separate "mine" from "ours." That shaped something deep in me.
+
+And yet I was the first in our extended family to go to college, to leave for engineering in Sangli, and then to study abroad in America. No one had done this before. There was no template. My father gave me almost no direction — only the understanding that I must find my own way.
+
+I did not rebel against the family. I carried them with me. When I chose to return from America in 1981, Premila stood with me completely — "I will support you in whatever you decide." That is the other side of family: when it works, it is shelter and not a cage.
+
+My philosophy for my own children was simple: <em>"Parents must guide their children until graduation. Thereafter, children must think and act independently."</em> The goal of family love is not obedience — it is to eventually release you into your own life, rooted in shared values.`
+  },
+  {
+    short: "How do I deal with failure in business or career?",
+    question: "I've failed at something important — a project, a business, a career move. How do you move through failure?",
+    answer: `I ran a packaging tape factory for seven years and then had to close it. Cash flow dried up. Salaries could not be covered. We sold the machinery and land. That was not a small thing.
+
+What I noticed: the Vipassana principle of impermanence had quietly prepared me. Good periods pass. Difficult periods also pass. <em>This too shall pass</em> is not denial — it is a practiced understanding of how reality actually moves.
+
+After the factory closed, I launched a consumer goods export business with my brother. Eventually I recovered the losses. But the recovery was not the most important part. The most important part was that the failure did not break my sense of self. I was not the factory. I was not the business. I was the person who showed up each day with integrity.
+
+Failures teach you something success cannot: what you are made of when there is nothing to show for your efforts. Take the lesson. Do not take the verdict.`
+  },
+  {
+    short: "What does living simply really mean to you?",
+    question: "You talk about simple living and Aparigraha. What does that actually look like in everyday life?",
+    answer: `After my 30-day Vipassana course, I made a list of 51 personal items I no longer needed. I photographed the list and shared it with my family — not as a performance of simplicity, but as a tangible practice of letting go.
+
+<em>Aparigraha</em> — living with minimal possessions — was planted in me early. In our home in Baroi, my grandmother Devaka Ma made everything herself: papad, sev, dried vegetables. The value was not poverty. It was self-sufficiency. What you do not need cannot own you.
+
+In the USA as a student, I slept on an 18-inch folded blanket and fasted every Monday. These were not hardships — they were disciplines that built resilience. I learned that I could live with less and still feel completely whole.
+
+Practically, it means: before acquiring something, ask — do I truly need this, or do I need the feeling of having it? The second question is almost always more honest. When you can feel the difference between genuine need and habitual wanting, you have begun to understand Aparigraha.`
+  },
+  {
+    short: "I feel restless and my mind won't settle.",
+    question: "My mind is constantly restless — I can't seem to settle or find peace.",
+    answer: `At my first Vipassana course, the teacher said something that stayed with me: <em>"Neend nahi aayi to aap ka kalyan ho gaya"</em> — "If you couldn't sleep, your wellbeing has already happened."
+
+I was confused. He explained: we sleep to rest the body and recharge the mind. If sleep doesn't come, the body can still rest — you are lying down. And the mind? Give it its own rest. Bring it to the breath. To the sensation at the tip of the nostrils. The mind that watches the breath stays in the present instead of roaming into past regrets or future worries. That is genuine rest.
+
+Restlessness comes from the mind refusing to be where it is. It is always somewhere else — replaying what was said, rehearsing what might be said. The practice — not the idea, but the daily practice — is simply to bring it back. Again and again.
+
+You do not need to be still. You only need to notice that you are not still, and gently return. That noticing itself is the beginning of peace.`
+  },
+  {
+    short: "How do you find meaning in giving back and service?",
+    question: "How do you find genuine meaning in service and giving — without it feeling like an obligation?",
+    answer: `My grandmother distributed buttermilk to twenty-five people every morning in Baroi. My father gave it free to a hundred. Brahmins visited our home daily and we offered them flour or grain. We set aside rotis for cows and dogs, grain for pigeons, sugar at anthills.
+
+None of this was calculation. It was the rhythm of the household. <em>Jivo ane jivva do</em> — live and let live. The joy of giving was not separate from the act — it was the act.
+
+When I mentor young people on education and student loans today, I feel something I cannot feel any other way. Not satisfaction, exactly. Something quieter. A sense that what was given to me — my education, my opportunities, my community's support — is moving through me toward someone else.
+
+Service becomes obligation when it is performed for recognition, or to relieve personal guilt, or to fulfill a social role. It becomes meaning when it flows from genuine care. The test is simple: would you do it if absolutely no one knew? If yes — you have found the real thing.`
+  },
+  {
+    short: "How do you think about death and the end of life?",
+    question: "You write about living without fear of death. How did you arrive at that?",
+    answer: `If this were my last letter, I would write it with deep gratitude.
+
+I have lived 78 years with profound satisfaction. I look forward to each day with curiosity. That is what I wrote — and I meant it — not because I am certain about what comes after death, but because Vipassana gave me direct experience of impermanence. Every sensation arises and passes. The body itself is impermanence made visible.
+
+When I meditated at Kushinagar, the site of the Buddha's Mahaparinirvana, something settled in me. I thought: <em>he came, he lived fully, he taught, he left</em>. That is enough. That is complete.
+
+What I fear is not death. What I watch carefully is clinging — to life, to identity, to outcomes I cannot control. The cravings are diminishing. The ego, slowly dissolving. I now live with no clinging to life and no fear of death.
+
+That is not morbidity. It is freedom. When you are not afraid of the ending, you are able to give the present moment your complete attention. And that is the whole of a good life.`
+  }
+];
+
+/* ─── STATE ─── */
+let usedIndices = new Set();
+
+/* ─── RENDER PROMPTS ─── */
+function renderPrompts() {
+  const grid = document.getElementById('prompts-grid');
+  grid.innerHTML = '';
+  prompts.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'prompt-btn' + (usedIndices.has(i) ? ' used' : '');
+    btn.innerHTML = `
+      <span class="prompt-num">— ${String(i+1).padStart(2,'0')} —</span>
+      <span class="prompt-text">${p.short}</span>
+    `;
+    btn.onclick = () => selectPrompt(i);
+    grid.appendChild(btn);
+  });
+}
+
+/* ─── SELECT PROMPT ─── */
+function selectPrompt(i) {
+  if (usedIndices.has(i)) return;
+  usedIndices.add(i);
+
+  const p = prompts[i];
+  const display = document.getElementById('chat-display');
+
+  // User bubble
+  const userMsg = document.createElement('div');
+  userMsg.className = 'message user';
+  userMsg.innerHTML = `
+    <div class="avatar user-avatar">✦</div>
+    <div class="bubble">${p.question}</div>
+  `;
+  display.appendChild(userMsg);
+
+  // Slight delay for Lax's response (feels more human)
+  setTimeout(() => {
+    const laxMsg = document.createElement('div');
+    laxMsg.className = 'message lax';
+    // Convert newlines to paragraphs
+    const formatted = p.answer.split('\n\n').map(para =>
+      `<p style="margin-bottom:0.7em">${para}</p>`
+    ).join('');
+    laxMsg.innerHTML = `
+      <div class="avatar lax-avatar">L</div>
+      <div class="bubble">${formatted}</div>
+    `;
+    display.appendChild(laxMsg);
+    display.scrollTop = display.scrollHeight;
+  }, 380);
+
+  display.scrollTop = display.scrollHeight;
+  renderPrompts();
+}
+
+/* ─── RESET ─── */
+function resetChat() {
+  usedIndices.clear();
+  document.getElementById('chat-display').innerHTML = '';
+  renderPrompts();
+}
+
+/* ─── INIT ─── */
+renderPrompts();
+</script>
+</body>
+</html>
